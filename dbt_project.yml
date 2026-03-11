@@ -50,3 +50,5 @@ models:
       +schema: OMD
       +materialized: table
 
+on-run-end:
+  - "{{ store_test_results(results) }}"
