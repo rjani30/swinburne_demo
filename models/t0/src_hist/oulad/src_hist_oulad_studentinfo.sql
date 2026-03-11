@@ -9,7 +9,7 @@
 
 SELECT
     {{ generate_sk(['id_student', 'code_module', 'code_presentation', 'OMD_LOAD_DATETIME']) }} AS student_sk,
-    {{ generate_bk('id_student', 'code_module', 'code_presentation') }} AS student_bk,
+    {{ generate_bk(['id_student', 'code_module', 'code_presentation']) }} AS student_bk,
     id_student,
     code_module, -- [cite: 32]
     code_presentation, -- [cite: 33]

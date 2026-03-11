@@ -21,7 +21,7 @@ WITH raw_data AS (
 SELECT
     -- Keys generated via Macros
     {{ generate_sk(['id_student', 'code_module', 'code_presentation', 'OMD_LOAD_DATETIME']) }} AS registration_sk,
-    {{ generate_bk('id_student', 'code_module', 'code_presentation') }} AS registration_bk,
+    {{ generate_bk(['id_student', 'code_module', 'code_presentation']) }} AS registration_bk,
     
     -- Attributes
     id_student,

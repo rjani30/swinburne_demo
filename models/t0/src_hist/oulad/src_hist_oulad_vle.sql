@@ -9,7 +9,7 @@
 
 SELECT
     {{ generate_sk(['id_site', 'OMD_LOAD_DATETIME']) }} AS vle_sk,
-    {{ generate_bk('id_site') }} AS vle_bk,
+    {{ generate_bk(['id_site']) }} AS vle_bk,
     id_site,
     code_module, -- [cite: 25]
     code_presentation, -- [cite: 26]

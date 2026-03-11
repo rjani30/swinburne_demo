@@ -4,5 +4,5 @@
 {% endmacro %}
 
 {% macro generate_bk(column_name) %}
-    {{ column_name }}
+    concat({{ column_name | join(", '|', ") }})
 {% endmacro %}
