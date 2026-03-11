@@ -9,7 +9,7 @@
 
 SELECT
     {{ generate_sk(['id_assessment', 'OMD_LOAD_DATETIME']) }} AS assessment_sk,
-    {{ generate_bk('id_assessment') }} AS assessment_bk,
+    {{ generate_bk(['id_assessment']) }} AS assessment_bk,
    id_assessment,
    code_module, -- [cite: 11]
     code_presentation, -- [cite: 12]
