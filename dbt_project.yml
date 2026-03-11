@@ -52,3 +52,4 @@ models:
 
 on-run-end:
   - "{{ store_test_results(results) }}"
+  - "{% if results %}{{ dbt_artifacts.upload_results(results) }}{% endif %}" 
