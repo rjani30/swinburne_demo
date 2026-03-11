@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: lnd_raw
+    database: edh_sandbox
+    schema: lnd_raw
+    tables:
+      - name: lnd_raw_oulad_studentregistration
+      - name: lnd_raw_oulad_studentinfo
+      - name: lnd_raw_oulad_courses
+      - name: lnd_raw_oulad_assessments
+      - name: lnd_raw_oulad_studentassessment
+      - name: lnd_raw_oulad_studentvle
+      - name: lnd_raw_oulad_vle
