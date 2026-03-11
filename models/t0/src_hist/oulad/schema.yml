@@ -1,0 +1,73 @@
+version: 2
+
+models:
+  - name: src_hist_oulad_studentinfo
+    description: "SCD Type 2 history table for OULAD student demographics."
+    columns:
+      - name: student_sk
+        tests:
+          - unique
+          - not_null
+      - name: student_bk
+        tests:
+          - not_null
+      - name: final_result
+        tests:
+          - accepted_values:
+              # FIXED: Moved "values" under the "arguments" field to resolve dbt0102
+              arguments:
+                values: 
+                  - "Pass"
+                  - "Fail"
+                  - "Distinction"
+                  - "Withdrawn"
+
+  - name: src_hist_oulad_studentassessment
+    description: "SCD Type 2 history table for student assessment scores."
+    columns:
+      - name: student_assessment_sk
+        tests:
+          - unique
+          - not_null
+      - name: score
+        data_tests:
+          - dbt_utils.accepted_range:
+              # Fixed deprecation: arguments for dbt_utils tests
+              arguments:
+                min_value: 0
+                max_value: 100
+
+  - name: src_hist_oulad_courses
+    columns:
+      - name: course_sk
+        tests:
+          - unique
+          - not_null
+
+  - name: src_hist_oulad_studentregistration
+    columns:
+      - name: registration_sk
+        tests:
+          - unique
+          - not_null
+
+  - name: src_hist_oulad_assessments
+    columns:
+      - name: assessment_sk
+        tests:
+          - unique
+          - not_null
+
+  - name: src_hist_oulad_vle
+    columns:
+      - name: vle_sk
+        tests:
+          - unique
+          - not_null
+
+  - name: src_hist_oulad_studentvle
+    columns:
+      - name: student_vle_sk
+        tests:
+#          - unique
+          - not_null

@@ -36,7 +36,17 @@ clean-targets:         # directories to be removed by `dbt clean`
 # using the `{{ config(...) }}` macro.
 
 models:
-  my_new_project:
-    # Applies to all files under models/example/
-    example:
+  t0:
+    src_hist:
+      +schema: src_hist
+    int_dbt:
+      +schema: int_dbt
+    pres_dbt:
+      +schema: pres_dbt
+    omd_artifacts:
+      +schema: OMD
       +materialized: table
+    dbt_artifacts:
+      +schema: OMD
+      +materialized: table
+
