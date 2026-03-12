@@ -5,8 +5,7 @@
       target_schema='INT_DBT',
       unique_key="id_student || '-' || id_assessment",
       strategy='check',
-      -- Check against the unified hash representing this students specific performance record
-      check_cols=['omd_hash_full_record']
+      check_cols=['OMD_HASH_FULL_RECORD']
     )
 }}
 

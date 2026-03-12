@@ -5,7 +5,7 @@
       target_schema='INT_DBT',
       unique_key="code_module || '-' || code_presentation",
       strategy='check',
-      check_cols=['OMD_HASH_FULL_RECORD'], -- Leverages the pre-calculated hash to detect variance
+      check_cols=['OMD_HASH_FULL_RECORD']
     )
 }}
 

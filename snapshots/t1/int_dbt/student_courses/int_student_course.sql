@@ -5,8 +5,7 @@
       target_schema='INT_DBT',
       unique_key="id_student || '-' || code_module || '-' || code_presentation",
       strategy='check',
-      -- Check against the combined hash of both source tables
-      check_cols=['omd_hash_full_record'],
+      check_cols=['OMD_HASH_FULL_RECORD']
     )
 }}
 
