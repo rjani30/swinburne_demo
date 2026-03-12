@@ -18,7 +18,7 @@ select
     assessment_type,
     date,
     weight,
-    OMD_LOAD_DATETIME
+    current_timestamp() AS OMD_LOAD_DATETIME
 from {{ ref('int_assessments') }}
 where dbt_valid_to is null
 

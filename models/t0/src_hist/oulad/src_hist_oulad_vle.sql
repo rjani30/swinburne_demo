@@ -16,7 +16,7 @@ SELECT
     activity_type, -- [cite: 27]
     week_from, -- [cite: 28]
     week_to, -- [cite: 29]
-    OMD_LOAD_DATETIME,
+    current_timestamp() AS OMD_LOAD_DATETIME,
     OMD_FILE_NAME,
     OMD_RECORD_SOURCE,
     'Y' AS OMD_CURRENT_RECORD_INDICATOR,

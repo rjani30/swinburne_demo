@@ -13,7 +13,7 @@ SELECT
     code_module,
     code_presentation,
     CAST(length AS INT) AS length, -- [cite: 5]
-    OMD_LOAD_DATETIME,
+    current_timestamp() AS OMD_LOAD_DATETIME,
     OMD_FILE_NAME,
     OMD_RECORD_SOURCE,
     'Y' AS OMD_CURRENT_RECORD_INDICATOR,

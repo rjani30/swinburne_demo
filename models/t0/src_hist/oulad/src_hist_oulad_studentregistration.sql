@@ -31,7 +31,7 @@ SELECT
     date_unregistration,
     
     -- Metadata / Audit
-    OMD_LOAD_DATETIME,
+   current_timestamp() AS OMD_LOAD_DATETIME,
     OMD_FILE_NAME,
     OMD_RECORD_SOURCE,
     'Y' AS OMD_CURRENT_RECORD_INDICATOR,

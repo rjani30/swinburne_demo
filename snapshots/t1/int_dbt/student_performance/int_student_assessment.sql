@@ -31,7 +31,7 @@ select
     ah.date_submitted, -- Date relative to the start of the module [cite: 57]
     ah.is_banked,      -- Flag for transferred results [cite: 58]
     ah.score,           -- Range 0-100 
-    ah.OMD_LOAD_DATETIME,
+    current_timestamp() AS OMD_LOAD_DATETIME,
     ah.OMD_FILE_NAME,
     ah.OMD_RECORD_SOURCE
 from assessment_hist ah
