@@ -2,11 +2,11 @@
 
 {{
     config(
-
       target_schema='INT_DBT',
       unique_key="id_student || '-' || code_module || '-' || code_presentation",
-      strategy='timestamp',
-      updated_at='OMD_LOAD_DATETIME',
+      strategy='check',
+      -- Check against the combined hash of both source tables
+      check_cols=['omd_hash_full_record'],
     )
 }}
 
@@ -34,6 +34,13 @@ select
     r.date_registration,
     r.date_unregistration,
     s.final_result,
+    
+    -- Create a composite hash to detect changes across both joined tables
+    md5(concat(
+        coalesce(r.omd_hash_full_record, 'null_reg'), 
+        coalesce(s.omd_hash_full_record, 'null_info')
+    )) as omd_hash_full_record,
+    
     current_timestamp() AS OMD_LOAD_DATETIME
 from registration r
 left join student_info s 
