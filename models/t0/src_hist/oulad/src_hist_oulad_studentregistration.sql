@@ -23,6 +23,15 @@ SELECT
     {{ generate_sk(['id_student', 'code_module', 'code_presentation', 'OMD_LOAD_DATETIME']) }} AS registration_sk,
     {{ generate_bk(['id_student', 'code_module', 'code_presentation']) }} AS registration_bk,
     
+    -- The Full Record Hash: fingerprinting all business attributes for SCD Type 2 tracking
+    {{ calculate_omd_hash([
+        'id_student', 
+        'code_module', 
+        'code_presentation', 
+        'date_registration', 
+        'date_unregistration'
+    ]) }} AS omd_hash_full_record,
+
     -- Attributes
     id_student,
     code_module,
@@ -31,7 +40,7 @@ SELECT
     date_unregistration,
     
     -- Metadata / Audit
-   current_timestamp() AS OMD_LOAD_DATETIME,
+    current_timestamp() AS OMD_LOAD_DATETIME,
     OMD_FILE_NAME,
     OMD_RECORD_SOURCE,
     'Y' AS OMD_CURRENT_RECORD_INDICATOR,
