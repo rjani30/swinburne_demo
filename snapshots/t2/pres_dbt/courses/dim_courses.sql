@@ -14,7 +14,7 @@ course_sk,
     code_module,
     code_presentation,
     length,
-    OMD_LOAD_DATETIME
+    current_timestamp() AS OMD_LOAD_DATETIME
 from {{ ref('int_courses') }}
 where dbt_valid_to is null
 

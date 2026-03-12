@@ -34,7 +34,7 @@ select
     r.date_registration,
     r.date_unregistration,
     s.final_result,
-    r.OMD_LOAD_DATETIME
+    current_timestamp() AS OMD_LOAD_DATETIME
 from registration r
 left join student_info s 
     on r.id_student = s.id_student 

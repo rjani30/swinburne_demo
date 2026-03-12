@@ -58,7 +58,7 @@ select
         else 'Fail' 
     end as pass_fail_status, -- Score lower than 40 is a Fail 
     
-    ia.OMD_LOAD_DATETIME::TIMESTAMP as OMD_LOAD_DATETIME
+    current_timestamp() AS OMD_LOAD_DATETIME
 from int_assessment ia
 left join dim_students s 
     on ia.id_student = s.id_student

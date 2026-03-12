@@ -25,7 +25,7 @@ select
     date_registration,
     date_unregistration,
     final_result,
-    OMD_LOAD_DATETIME
+    current_timestamp() AS OMD_LOAD_DATETIME
 from {{ ref('int_student_course') }}
 
 {% endsnapshot %}

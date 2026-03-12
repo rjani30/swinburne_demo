@@ -18,7 +18,7 @@ select
     assessment_type, -- TMA, CMA, or Final Exam [cite: 14]
     date, -- Final submission date in days relative to start [cite: 15]
     weight, -- Weight of the assessment in % [cite: 17]
-    OMD_LOAD_DATETIME,
+    current_timestamp() AS OMD_LOAD_DATETIME,
     OMD_RECORD_SOURCE
 from {{ ref('src_hist_oulad_assessments') }}
 where OMD_CURRENT_RECORD_INDICATOR = 'Y'
