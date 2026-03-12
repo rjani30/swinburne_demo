@@ -5,43 +5,71 @@
       target_schema='INT_DBT',
       unique_key="id_student || '-' || id_assessment",
       strategy='check',
-      check_cols=['OMD_HASH_FULL_RECORD']
+      check_cols=['omd_hash_full_record']
     )
 }}
 
-with assessment_hist as (
-    -- Pulling current assessment scores from the history layer
-    select * from {{ ref('src_hist_oulad_studentassessment') }}
-    where OMD_CURRENT_RECORD_INDICATOR = 'Y'
+{# 1. Handle First-Run High Water Mark #}
+{%- set target_relation = adapter.get_relation(database=this.database, schema=this.schema, identifier=this.identifier) -%}
+
+{%- set last_run_ts -%}
+    {%- if target_relation is not none -%}
+        (SELECT coalesce(max(OMD_LOAD_DATETIME), '1900-01-01') FROM {{ this }})
+    {%- else -%}
+        '1900-01-01'
+    {%- endif -%}
+{%- endset -%}
+
+{# 2. Deduplicate Student Assessment Scores #}
+WITH deduplicated_scores AS (
+    SELECT * FROM (
+        SELECT 
+            sas.*,
+            ROW_NUMBER() OVER (
+                PARTITION BY sas.id_student, sas.id_assessment 
+                ORDER BY sas.OMD_LOAD_DATETIME DESC
+            ) as rnk
+        FROM {{ ref('src_hist_oulad_studentassessment') }} sas
+        WHERE sas.OMD_CURRENT_RECORD_INDICATOR = 'Y'
+          AND sas.OMD_LOAD_DATETIME > {{ last_run_ts }}
+    ) WHERE rnk = 1
 ),
 
-student_course as (
-    -- Joining with the existing student-course context snapshot
-    select * from {{ ref('int_student_course') }}
-    where dbt_valid_to is null
+{# 3. Deduplicate Assessment Definitions (Metadata) #}
+deduplicated_defs AS (
+    SELECT * FROM (
+        SELECT 
+            ad.*,
+            ROW_NUMBER() OVER (
+                PARTITION BY ad.id_assessment 
+                ORDER BY ad.OMD_LOAD_DATETIME DESC
+            ) as rnk
+        FROM {{ ref('src_hist_oulad_assessments') }} ad
+        WHERE ad.OMD_CURRENT_RECORD_INDICATOR = 'Y'
+    ) WHERE rnk = 1
 )
 
-select
-    ah.id_student,
-    ah.id_assessment,
-    sc.code_module,
-    sc.code_presentation,
-    ah.date_submitted, -- Date relative to start
-    ah.is_banked,      -- Flag for transferred results
-    ah.score,           -- Range 0-100
+{# 4. Final Join and Hash #}
+SELECT
+    s.id_student,
+    s.id_assessment,
+    d.code_module,
+    d.code_presentation,
+    s.date_submitted,
+    s.is_banked,
+    s.score,
     
-    -- Composite hash: Detects changes in score attributes OR student enrollment context
+    -- Composite hash to detect changes in either the score or the assessment metadata
     md5(concat(
-        coalesce(ah.omd_hash_full_record, 'null_ah'), 
-        coalesce(sc.omd_hash_full_record, 'null_sc')
-    )) as omd_hash_full_record,
+        coalesce(s.omd_hash_full_record, 'null_s'), 
+        coalesce(d.omd_hash_full_record, 'null_d')
+    )) AS omd_hash_full_record,
     
     current_timestamp() AS OMD_LOAD_DATETIME,
-    ah.OMD_FILE_NAME,
-    ah.OMD_RECORD_SOURCE
-from assessment_hist ah
-inner join student_course sc 
-    on ah.id_student = sc.id_student
-    -- Ensures the assessment is joined to the correct module instance
+    s.OMD_FILE_NAME,
+    s.OMD_RECORD_SOURCE
+FROM deduplicated_scores s
+INNER JOIN deduplicated_defs d 
+    ON s.id_assessment = d.id_assessment
 
 {% endsnapshot %}
